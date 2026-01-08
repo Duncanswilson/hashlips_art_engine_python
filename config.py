@@ -345,27 +345,27 @@ class Config:
 
 
 # Default configuration instance
-# This matches the original JS config.js
+# Bored Ape style demo collection
 default_config = Config(
     network=Network.SOL,
-    name_prefix="Pareidolia",
-    description="Faces",
+    name_prefix="Bored Ape Demo",
+    description="Demo Bored Ape style NFT collection",
     base_uri="ipfs://NewUriToReplace",
     format=Format(width=1000, height=1000, smoothing=True),
     background=Background(
-        generate=True,
+        generate=False,  # We use Background layer instead
         brightness="80%",
         static=True,
         default="#ffffff",
     ),
     gif=GifConfig(export=False, repeat=0, quality=100, delay=500),
     solana_metadata=SolanaMetadata(
-        symbol="FACE",
-        seller_fee_basis_points=1000,
-        creators=[SolanaCreator(address="HcLCLWDiwTktCa2XdYehnGtMTxW2WjEPaLKmXtXo1app", share=100)],
+        symbol="BAPE",
+        seller_fee_basis_points=500,
+        creators=[SolanaCreator(address="YourWalletAddressHere", share=100)],
     ),
-    scramble_layers=True,
-    scramble_layer_names=["left eye", "right eye", "hat", "Mouth", "nose"],
+    scramble_layers=False,
+    scramble_layer_names=[],
     respect_anchor_dependencies=False,
     rarity_delimiter="#",
     unique_dna_tolerance=10000,
@@ -377,119 +377,26 @@ default_config = Config(
     xor_post_process_offset=10,
     layer_configurations=[
         LayerConfiguration(
-            grow_edition_size_to=3,
-            scramble_layers=True,
-            scramble_layer_names=["left eye", "right eye", "hat", "Mouth", "nose"],
-            respect_anchor_dependencies=False,
+            grow_edition_size_to=10,
+            scramble_layers=False,
             layers_order=[
                 LayerConfig(name="Background", options=LayerOptions(
                     x=0, y=0, width=1000, height=1000,
-                    random_rotate=False, rotate_range=0.3,
-                    random_scale=False, scale_range=(0.9, 1.3),
                 )),
-                LayerConfig(name="banner ads", options=LayerOptions(
-                    maintain_aspect_ratio=True,
-                    random_rotate=False, rotate_range=0,
-                    random_scale=False, scale_range=(1.0, 1.0),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="head", options=LayerOptions(
-                    display_name="head2",
-                    maintain_aspect_ratio=True,
-                    random_rotate=False, rotate_range=0.1,
-                    random_scale=False, scale_range=(0.95, 1.05),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="head", options=LayerOptions(
-                    display_name="head1",
-                    maintain_aspect_ratio=True,
-                    random_rotate=False, rotate_range=0.1,
-                    random_scale=False, scale_range=(0.95, 1.05),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="left eye", options=LayerOptions(
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.262,
-                    random_scale=False, scale_range=(0.9, 1.1),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="left eye", options=LayerOptions(
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.262,
-                    random_scale=False, scale_range=(0.9, 1.1),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="right eye", options=LayerOptions(
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.262,
-                    random_scale=False, scale_range=(0.9, 1.1),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="right eye", options=LayerOptions(
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.262,
-                    random_scale=False, scale_range=(0.9, 1.1),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="hat", options=LayerOptions(
-                    display_name="hat2",
-                    mutually_exclusive_with="hair",
-                    maintain_aspect_ratio=True,
-                    random_rotate=False, rotate_range=0.08,
-                    random_scale=False, scale_range=(0.95, 1.05),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="hat", options=LayerOptions(
-                    display_name="hat1",
-                    maintain_aspect_ratio=True,
-                    random_rotate=False, rotate_range=0.08,
-                    random_scale=False, scale_range=(0.95, 1.05),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
+                LayerConfig(name="Fur", options=LayerOptions(
+                    display_name="Fur",
                 )),
                 LayerConfig(name="Mouth", options=LayerOptions(
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.05,
-                    random_scale=False, scale_range=(0.95, 1.05),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
+                    display_name="Mouth",
                 )),
-                LayerConfig(name="Mouth", options=LayerOptions(
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.05,
-                    random_scale=False, scale_range=(0.95, 1.05),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
+                LayerConfig(name="Eyes", options=LayerOptions(
+                    display_name="Eyes",
                 )),
-                LayerConfig(name="nose", options=LayerOptions(
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.1,
-                    random_scale=False, scale_range=(0.9, 1.1),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
+                LayerConfig(name="Hat", options=LayerOptions(
+                    display_name="Hat",
                 )),
-                LayerConfig(name="nose", options=LayerOptions(
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.1,
-                    random_scale=False, scale_range=(0.9, 1.1),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
-                )),
-                LayerConfig(name="hoodie", options=LayerOptions(
-                    probability=0.1,
-                    use_actual_dimensions=True,
-                    random_rotate=False, rotate_range=0.05,
-                    random_scale=False, scale_range=(0.95, 1.05),
-                    random_opacity=False, opacity=1.0,
-                    random_blend=False,
+                LayerConfig(name="Earring", options=LayerOptions(
+                    display_name="Earring",
                 )),
             ],
         ),

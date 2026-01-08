@@ -2,6 +2,16 @@
 
 A Python port of the popular [HashLips Art Engine](https://github.com/HashLips/hashlips_art_engine) for generating unique NFT art collections by layering and combining PNG images.
 
+## Example Output
+
+<p align="center">
+  <img src="examples/0.png" width="250" alt="Example 1">
+  <img src="examples/1.png" width="250" alt="Example 2">
+  <img src="examples/2.png" width="250" alt="Example 3">
+</p>
+
+*Bored Ape style demo collection generated with this engine*
+
 ## Features
 
 - Generate unique digital art by compositing multiple layer images
